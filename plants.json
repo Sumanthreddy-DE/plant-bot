@@ -1,5 +1,6 @@
 {
   "timezone": "Europe/Berlin",
+  "run_every_days": 7,
   "plants": [
     {
       "name": "Smoke Test",

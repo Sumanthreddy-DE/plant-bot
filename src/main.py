@@ -38,8 +38,12 @@ def main() -> None:
     tz = ZoneInfo(config.get("timezone", "Europe/Berlin"))
     today = datetime.now(tz).date()
 
+    # Must match the cron-job.org cadence. If the trigger fires weekly but this
+    # says 1, every plant that comes due between runs is silently skipped.
+    window_days = config.get("run_every_days", 1)
+
     try:
-        due = due_plants(today, plants)
+        due = due_plants(today, plants, window_days)
     except (KeyError, ValueError) as e:
         print(f"ERROR: Bad entry in {PLANTS_FILE.name}: {e}")
         sys.exit(1)

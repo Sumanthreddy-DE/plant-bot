@@ -7,7 +7,7 @@ database, no state.
 
 ```
 cron-job.org  ──POST──>  GitHub Actions  ──webhook──>  Discord #plants
-  weekly 07:40           python -m src.main
+  Sundays 08:30          python -m src.main
 ```
 
 Each plant in `plants.json` has an `anchor_date` and an `interval_days`. Because
@@ -75,7 +75,7 @@ and the interval typically stretches 2–3× in winter.
 
 1. Discord: `#plants` → Channel Settings → Integrations → Webhooks → New.
 2. `gh secret set DISCORD_PLANT_WEBHOOK --repo Sumanthreddy-DE/plant-bot`
-3. cron-job.org: weekly 07:40 Europe/Berlin, `POST` to
+3. cron-job.org: Sundays 08:30 Europe/Berlin, `POST` to
    `https://api.github.com/repos/Sumanthreddy-DE/plant-bot/actions/workflows/water.yml/dispatches`
    with a fine-grained PAT (Actions: write) and body `{"ref":"main"}`.
 

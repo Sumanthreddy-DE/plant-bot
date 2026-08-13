@@ -1,0 +1,25 @@
+name: Plant Check
+
+on:
+  # Triggered externally by cron-job.org at 07:40 Europe/Berlin.
+  # Not GitHub's `schedule:` — that fires in UTC (so it drifts an hour at DST)
+  # and gets silently skipped when the platform is busy.
+  workflow_dispatch:
+
+jobs:
+  check-and-notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run plant check
+        env:
+          DISCORD_PLANT_WEBHOOK: ${{ secrets.DISCORD_PLANT_WEBHOOK }}
+        run: python -m src.main

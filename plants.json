@@ -1,0 +1,12 @@
+{
+  "timezone": "Europe/Berlin",
+  "plants": [
+    {
+      "name": "Smoke Test",
+      "location": "nowhere",
+      "anchor_date": "2026-08-13",
+      "interval_days": 1,
+      "hint": "This is a dummy entry that fires every day so you can verify the pipe works. Delete it once real plants are added."
+    }
+  ]
+}
